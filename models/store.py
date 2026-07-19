@@ -1,9 +1,9 @@
 from unicodedata import name
 
-from product import product
+from product import Product
 
 class Store:
-    def _int_(self):
+    def __init__(self):
         self.product = []
 
         #Grocery
@@ -42,6 +42,7 @@ class Store:
         # Stationery
         self.add_product("Notebook", "Stationery", 200, 10)
         self.add_product("Pen", "Stationery", 50, 20)
+
         self.add_product("Marker", "Stationery", 120, 12)
         self.add_product("Stapler", "Stationery", 600, 4)
         self.add_product("Calculator", "Stationery", 1800, 3)
@@ -51,7 +52,7 @@ class Store:
 #===========
 
     def add_product(self, name, category, price, quantity):
-        product = product(name, category, price, quantity)
+        product = Product(name, category, price, quantity)
 
         self.product.append(product)
         print("Product Added Successfully")
@@ -61,13 +62,13 @@ class Store:
 #====================
 
     def display_all_product(self):
-        if len(self.products) == 0:
+        if len(self.product) == 0:
             print("Store is Empty")
             return
 
-            print("#####Store Products#####")
-            for product in self.products:
-                product.display()
+        print("====STORE PRODUCCTS====")
+        for product in self.product:
+            product.display()
 
 #===================
 #DISPLAY BY CATEGORY
@@ -83,8 +84,8 @@ class Store:
                 product.display()
                 found = True
 
-                if not found:
-                    print("Product not found!")
+            if not found:
+                print("Product not found!")
 
 #============
 #FIND PRODUCT
@@ -130,7 +131,7 @@ class Store:
 #SEARCH PRODUCT
 #==============
     def search_product(self):
-        nmae = input("Enter Name of Product: ")
+        name = input("Enter Name of Product: ")
         product = self.find_product(name)
 
         if product:
@@ -140,5 +141,3 @@ class Store:
         else:
             print("\nProduct Not Found \n")
 
-
-    
